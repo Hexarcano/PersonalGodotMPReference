@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dka1dtsrxe75x"]
+
+[ext_resource type="Script" uid="uid://c84aq73715rk3" path="res://scripts/high_level_network_player.gd" id="1_pyacq"]
+[ext_resource type="Texture2D" uid="uid://bau64is7q1n3" path="res://icon.svg" id="1_v5mlc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pyacq"]
+size = Vector2(125, 125)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_oc4h8"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="HighLevelNetworkPlayer" type="CharacterBody2D" unique_id=654608022]
+script = ExtResource("1_pyacq")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2057736327]
+texture = ExtResource("1_v5mlc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1593173055]
+shape = SubResource("RectangleShape2D_pyacq")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=468273571]
+replication_config = SubResource("SceneReplicationConfig_oc4h8")

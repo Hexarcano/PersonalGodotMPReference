@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://8blu8n4pok8t"]
+
+[ext_resource type="PackedScene" uid="uid://c2crgt4dik0qx" path="res://scenes/ui.tscn" id="1_ligv5"]
+[ext_resource type="Script" uid="uid://ba8c34rw58ek0" path="res://scripts/high-level-player-spawner.gd" id="2_8j2ii"]
+[ext_resource type="PackedScene" uid="uid://dka1dtsrxe75x" path="res://scenes/high_level_network_player.tscn" id="3_f5yoo"]
+
+[node name="HighLevelExample" type="Node2D" unique_id=1017443741]
+
+[node name="HighLevelUI" parent="." unique_id=1670263807 instance=ExtResource("1_ligv5")]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1850217826]
+_spawnable_scenes = PackedStringArray("uid://dka1dtsrxe75x")
+spawn_path = NodePath("..")
+script = ExtResource("2_8j2ii")
+network_player = ExtResource("3_f5yoo")
